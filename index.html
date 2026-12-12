@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- #PAGE TITLE : titre affiché dans l'onglet du navigateur -->
+  <title>Samsoma</title>
+
+  <!-- #STYLES : couleurs, tailles, positions (style.css) puis animations (animations.css) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cinema.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/invitation.css">
+  <link rel="stylesheet" href="css/section01.css">
+  <link rel="stylesheet" href="css/section02.css">
+  <link rel="stylesheet" href="css/section03.css">
+  <link rel="stylesheet" href="css/section05.css">
+  <link rel="stylesheet" href="css/section06.css">
+  <link rel="stylesheet" href="css/section07.css">
+  <link rel="stylesheet" href="css/finale.css">
+  <link rel="stylesheet" href="css/buttons.css">
+</head>
+
+<body>
+  <!-- #COUNTDOWN BACKGROUND : l'écran plein écran. La couleur du fond se change dans css/style.css -->
+  <main id="countdown-screen" class="countdown-screen is-loading">
+
+    <!-- #BLUE FALLING HEARTS : conteneur des cœurs (ils sont créés par js/countdown.js) -->
+    <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
+
+    <div class="countdown-content">
+
+      <!-- #MEME DISPLAY SIZE et #MEME POSITION : la taille et la position se changent dans css/style.css -->
+      <div id="meme-frame" class="meme-frame" aria-hidden="true">
+
+        <!-- #COUNTDOWN MEME 01 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m1.png" data-placeholder-label="MEME 01" alt="">
+
+        <!-- #COUNTDOWN MEME 02 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m2.png" data-placeholder-label="MEME 02" alt="">
+
+        <!-- #COUNTDOWN MEME 03 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m3.png" data-placeholder-label="MEME 03" alt="">
+
+        <!-- #COUNTDOWN MEME 04 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m4.png" data-placeholder-label="MEME 04" alt="">
+
+        <!-- #COUNTDOWN MEME 05 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m5.png" data-placeholder-label="MEME 05" alt="">
+
+        <!-- #COUNTDOWN MEME 06 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m6.png" data-placeholder-label="MEME 06" alt="">
+
+        <!-- #COUNTDOWN MEME 07 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m7.png" data-placeholder-label="MEME 07" alt="">
+
+        <!-- #COUNTDOWN MEME 08 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m8.png" data-placeholder-label="MEME 08" alt="">
+
+        <!-- #COUNTDOWN MEME 09 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m9.png" data-placeholder-label="MEME 09" alt="">
+
+        <!-- #COUNTDOWN MEME 10 : chemin de l'image (data-src) et texte du placeholder (data-placeholder-label) -->
+        <img class="meme" data-src="assets/cats/m10.png" data-placeholder-label="MEME 10" alt="">
+      </div>
+
+      <!-- #COUNTDOWN NUMBER : le chiffre central (couleur, taille et police dans css/style.css) -->
+      <div id="countdown-number" class="countdown-number" role="timer" aria-live="off">10</div>
+    </div>
+
+    <!-- #LOADING MESSAGE : texte affiché pendant le préchargement des images -->
+    <p id="loading-message" class="loading-message">Chargement…</p>
+  </main>
+
+  <!-- #COUNTDOWN SCRIPT : logique du compte à rebours -->
+
+  <!-- ======================= ÉTAPE 2 : INVITATION ======================= -->
+
+  <!-- #INVITATION BACKGROUND : écran d'invitation (caché jusqu'à la fin du compte à rebours).
+       La couleur du fond se change dans css/invitation.css -->
+  <section id="invitation-screen" class="invitation-screen" hidden aria-labelledby="invitation-title">
+
+    <!-- #BLUE HEARTS (invitation) : conteneur des cœurs (créés par js/invitation.js) -->
+    <div id="invitation-hearts" class="invitation-hearts" aria-hidden="true"></div>
+
+    <div id="invitation-card" class="invitation-card">
+
+      <!-- #INVITATION CAT IMAGE : image du chat. Remplace le fichier assets/cats/invitation-cat.png
+           (si absent, un chat dessiné s'affiche). Taille et position dans css/invitation.css -->
+      <img id="invitation-cat" class="invitation-cat" src="assets/cats/invitation-cat.png" alt="Un petit chat">
+
+      <!-- #INVITATION TITLE : titre principal (texte modifiable ici, style dans css/invitation.css) -->
+      <h1 id="invitation-title" class="invitation-title">Do you have an invitation? 💙</h1>
+
+      <!-- #INVITATION SUBTITLE : court texte sous le titre -->
+      <p class="invitation-subtitle">This little birthday party is exclusive...</p>
+
+      <form id="invitation-form" class="invitation-form" autocomplete="off" novalidate>
+        <!-- #PASSWORD INPUT STYLE : champ de mot de passe (type password = caractères masqués).
+             Texte d'aide (placeholder) modifiable ici, style dans css/invitation.css -->
+        <input id="password-input" class="password-input" type="password" name="invitation-code"
+               placeholder="Enter your secret code" autocomplete="off" aria-label="Invitation password">
+
+        <!-- #ENTER BUTTON : texte du bouton modifiable ici, style dans css/invitation.css -->
+        <button id="enter-button" class="enter-button" type="submit">ENTER 💙</button>
+      </form>
+
+      <!-- #WRONG PASSWORD MESSAGE : textes affichés si le mot de passe est faux.
+           Style dans css/invitation.css, animation : #WRONG PASSWORD ANIMATION -->
+      <div id="wrong-message" class="wrong-message" role="alert" hidden>
+        <p class="wrong-title">YOU ARE NOT INVITED! </p>
+        <p class="wrong-joke">Nice try! This party isn't for everyone. 🐱</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- #SUCCESS MESSAGE : écran de bienvenue (affiché si le mot de passe est correct).
+       Texte modifiable ici, style dans css/invitation.css, animation : #SUCCESS ANIMATION -->
+  <section id="welcome-screen" class="welcome-screen" hidden aria-live="polite">
+    <div id="welcome-hearts" class="invitation-hearts" aria-hidden="true"></div>
+    <h1 class="welcome-title">WELCOME TO SEMA BIRTHDAY! 💙</h1>
+  </section>
+
+
+
+<script src="js/invitation.js"></script>
+  <script src="js/countdown.js"></script>
+  <!-- #SECTION 01 : scrapbook d'enfance de Sema (affichée à la fin du compte à rebours) -->
+  <section id="section-01" class="s01" hidden aria-label="Section 01 : souvenirs d'enfance">
+    <div class="s01-bg" aria-hidden="true"></div>
+    <div class="s01-inner">
+      <span class="s01-deco d1" aria-hidden="true">&#9733;</span><span class="s01-deco d2"
+        aria-hidden="true">&#9825;</span>
+      <span class="s01-deco d3" aria-hidden="true">&#9729;</span><span class="s01-deco d4"
+        aria-hidden="true">&#9733;</span>
+      <h1 class="s01-title">A Little Girl, A Thousand Memories</h1>
+      <p class="s01-sub">Once upon a time, a little troublemaker was born… destined to drive Nessim crazy, steal his peace, and somehow become the reason behind his biggest smiles.</p>
+      <div class="s01-gallery">
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p1.png" alt="Photo d'enfance de Sema 1" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p2.png" alt="Photo d'enfance de Sema 2" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p3.png" alt="Photo d'enfance de Sema 3" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p4.png" alt="Photo d'enfance de Sema 4" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p5.png" alt="Photo d'enfance de Sema 5" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p6.png" alt="Photo d'enfance de Sema 6" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p7.png" alt="Photo d'enfance de Sema 7" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p8.png" alt="Photo d'enfance de Sema 8" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p9.png" alt="Photo d'enfance de Sema 9" decoding="async"><figcaption></figcaption></figure>
+        <figure class="polaroid reveal" data-caption=""><img src="assets/baby/p10.png" alt="Photo d'enfance de Sema 10" decoding="async"><figcaption></figcaption></figure>
+      </div>
+      <svg class="s01-cat" viewBox="0 0 100 80" aria-hidden="true">
+        <path d="M15 70 C5 40 15 20 25 12 L35 28 C45 25 55 25 65 28 L75 12 C85 20 95 40 85 70 Z" fill="#fff"
+          stroke="#3a8fd1" stroke-width="3" />
+        <circle cx="38" cy="45" r="3" fill="#1d5f9a" />
+        <circle cx="62" cy="45" r="3" fill="#1d5f9a" />
+        <path d="M46 55 L50 59 L54 55" fill="none" stroke="#1d5f9a" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+      <p class="s01-end reveal">And look at you now… another year older, prettier, stronger, hotter, and somehow twice as annoying. Some things never change</p>
+      <button id="s01-next" class="s01-btn" type="button">chapter 2  &rarr;</button>
+    </div>
+  </section>
+
+
+<section id="section-02" class="s02" hidden aria-label="Section 02 : le Royaume de Sema">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s02-rose" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="11" fill="#541B2B" stroke="#D6C4A0" stroke-width="1.2"/>
+      <path d="M24 14c6 1 9 7 5 11-3 3-8 2-9-2 0-3 3-4 5-2" fill="none" stroke="#D6C4A0" stroke-width="1.2"/>
+      <path d="M24 35c0 6-2 9-8 11M24 35c4 3 8 3 12 1" fill="none" stroke="#3b5a3a" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <div class="s02-bg" aria-hidden="true">
+    <div class="s02-moon"></div>
+    <svg class="s02-bat" viewBox="0 0 40 20"><path id="s02-batp" d="M20 6c-3-4-8-5-18-3 4 2 5 5 5 9 3-3 6-3 8 0 1-2 3-2 5 0 2-3 5-3 8 0 0-4 1-7 5-9-10-2-15-1-18 3z"/></svg>
+    <svg class="s02-bat b2" viewBox="0 0 40 20"><use href="#s02-batp"/></svg>
+    <svg class="s02-bat b3" viewBox="0 0 40 20"><use href="#s02-batp"/></svg>
+    <svg class="s02-castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 300V230h60v-40l15-30 15 30v40h50v-90l20-50 20 50v90h90v-60h30v-40l15-35 15 35v40h30v60h120v-120l25-70 25 70v120h40v-50h40V90l30-70 30 70v140h40v-60h60v-60l20-45 20 45v60h50v50h100v-100l25-60 25 60v100h80v-70h70v-50l18-40 18 40v50h40v70h60v-80h40l20-40 20 40h40v80H1200v70z"/>
+      <rect class="s02-win" x="662" y="150" width="10" height="22" rx="5"/>
+      <rect class="s02-win" x="440" y="170" width="8" height="18" rx="4" style="animation-delay:-1.2s"/>
+      <rect class="s02-win" x="905" y="190" width="8" height="18" rx="4" style="animation-delay:-2s"/>
+    </svg>
+    <div class="s02-mist"></div><div class="s02-mist m2"></div>
+    <div class="s02-curtain l"></div><div class="s02-curtain r"></div>
+  </div>
+
+  <div class="s02-inner">
+    <h1 class="s02-title">Welcome to the Kingdom of Sema</h1>
+    <p class="s02-tag">Some legends are born. Others have been around for 520 years.</p>
+
+    <!-- #PROFIL : modifie les valeurs ici -->
+    <article class="s02-doc s02-reveal" aria-label="Profil officiel">
+      <h2>Royal Identity Certificate</h2>
+      <dl>
+        <div class="s02-row"><dt>Name</dt><dd>Sema</dd></div>
+        <div class="s02-row"><dt>Age</dt><dd>520 Years</dd></div>
+        <div class="s02-row"><dt>Species</dt><dd>Vampire</dd></div>
+        <div class="s02-row"><dt>Status</dt><dd>Immortal</dd></div>
+        <div class="s02-row"><dt>Royal Title</dt><dd>Queen of the Night</dd></div>
+      </dl>
+      <div class="s02-seal" aria-hidden="true">S</div>
+    </article>
+
+    <h2 class="s02-h s02-reveal">Classified Vampire Secrets</h2>
+    <div id="s02-cards" class="s02-cards"></div><!-- cartes générées depuis js/section02.js (#SECRETS) -->
+
+    <h2 class="s02-h s02-reveal" style="margin-bottom:2.4rem" aria-hidden="true"><span class="s02-candle"></span><span class="s02-candle"></span><span class="s02-candle"></span></h2>
+
+    <div class="s02-royal s02-reveal">
+      <svg class="s02-rose r1" aria-hidden="true"><use href="#s02-rose"/></svg><svg class="s02-rose r2" aria-hidden="true"><use href="#s02-rose"/></svg>
+      <svg class="s02-rose r3" aria-hidden="true"><use href="#s02-rose"/></svg><svg class="s02-rose r4" aria-hidden="true"><use href="#s02-rose"/></svg>
+      <h2>To The Queen of the Night</h2>
+      <p>520 years have passed, kingdoms have risen and fallen, but somehow you remain the most chaotic creature of the night. Happy Birthday, Your Majesty.</p>
+    </div>
+    <button id="s02-next" class="s02-btn" type="button">chapter 3 &rarr;</button>
+  </div>
+</section>
+
+
+  <!-- #SECTION 03 : The Lost Mermaid Kingdom -> The Last Sunset (affichée depuis le bouton "chapter 3" de la Section 02) -->
+  <section id="section-03" class="s03" hidden aria-label="Section 03 : le royaume des sirènes et le dernier coucher de soleil">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="s03-jf" viewBox="0 0 60 90"><path d="M6 40C6 16 18 4 30 4s24 12 24 36c-6-4-10-4-24-4S12 36 6 40z" fill="currentColor" opacity=".6"/><path d="M14 42c-2 14 2 26-2 44M24 42c2 14-2 28 2 44M36 42c-2 14 2 26-2 44M46 42c2 14-2 24 2 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".75"/></symbol>
+      <symbol id="s03-star" viewBox="-14 -14 28 28"><path d="M0-12L3-4 12-4 5 1 7 10 0 5-7 10-5 1-12-4-3-4Z" fill="#E9A0A8" stroke="#E76F51" stroke-width="1" stroke-linejoin="round"/></symbol>
+      <symbol id="s03-shell" viewBox="-14 -14 28 28"><path d="M0 12L-12-6Q0-16 12-6Z" fill="#fff1dc" stroke="#c98a5e" stroke-width="1"/><path d="M0 12L-6-9M0 12L0-11M0 12L6-9" stroke="#c98a5e" stroke-width=".9" fill="none"/></symbol>
+      <symbol id="s03-palm" viewBox="0 0 200 300"><path d="M96 300C92 220 106 150 120 82L130 84C116 152 106 222 112 300Z"/><path transform="translate(125 82) rotate(-175)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/><path transform="translate(125 82) rotate(-140)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/><path transform="translate(125 82) rotate(-105)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/><path transform="translate(125 82) rotate(-62)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/><path transform="translate(125 82) rotate(-22)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/><path transform="translate(125 82) rotate(14)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/><path transform="translate(125 82) rotate(52)" d="M0 0C20-22 58-28 96-8 62-14 30-8 0 0Z"/></symbol>
+    </svg>
+
+    <div class="s03-bg" id="s03-bg" aria-hidden="true">
+      <div class="s03-deep">
+        <div class="s03-rays"><div class="s03-ray x1" style="--x:4%;--r:-14deg;--d:-0s"></div><div class="s03-ray x2" style="--x:24%;--r:-6deg;--d:-3s"></div><div class="s03-ray x3" style="--x:46%;--r:4deg;--d:-6s"></div><div class="s03-ray x4" style="--x:66%;--r:10deg;--d:-2s"></div><div class="s03-ray x5" style="--x:84%;--r:16deg;--d:-5s"></div></div>
+        <div class="s03-sparks" id="s03-sparks"></div>
+        <div class="s03-jelly j1" style="--x:8%;--y:22%;--s:64px;--c:#b79cf0;--d:7s" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#s03-jf"/></svg></div><div class="s03-jelly j2" style="--x:78%;--y:14%;--s:52px;--c:#55DDE0;--d:9s" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#s03-jf"/></svg></div><div class="s03-jelly j3" style="--x:62%;--y:48%;--s:70px;--c:#E9A0A8;--d:8s" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#s03-jf"/></svg></div><div class="s03-jelly j4" style="--x:22%;--y:56%;--s:44px;--c:#E8FFFF;--d:10s" aria-hidden="true"><svg viewBox="0 0 60 90"><use href="#s03-jf"/></svg></div>
+        <div class="s03-ground">
+          <svg class="s03-coral l" viewBox="0 0 160 190"><path d="M20 190C22 140 8 120 14 80M22 150c12-10 26-14 34-34M60 190c0-50 14-70 6-110M66 130c10-8 22-8 30-26" fill="none" stroke="#E76F51" stroke-width="9" stroke-linecap="round" opacity=".85"/><path d="M104 190c2-30-4-48 4-70M110 150c10-6 18-14 22-30" fill="none" stroke="#16B8B2" stroke-width="8" stroke-linecap="round" opacity=".85"/></svg>
+          <svg class="s03-coral r" viewBox="0 0 160 190"><path d="M24 190C26 150 12 128 20 90M30 150c10-8 20-16 26-32M70 190c-2-40 10-62 4-96" fill="none" stroke="#514477" stroke-width="10" stroke-linecap="round"/><path d="M110 190c0-36-8-52 2-82M116 140c8-6 16-12 20-26" fill="none" stroke="#E9A0A8" stroke-width="8" stroke-linecap="round" opacity=".9"/></svg>
+          <svg class="s03-castle" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+            <defs><linearGradient id="s03-cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a6e"/><stop offset="1" stop-color="#05212e"/></linearGradient></defs>
+            <path fill="url(#s03-cg)" opacity=".92" d="M0 300V250h90v-40l20-50 20 50v40h70v-100l24-60 24 60v100h70v-60h60V80l30-62 30 62v110h50v-40h80v-130l34-60 34 60v130h80v40h50V80l30-62 30 62v110h60v60h70v-90l24-56 24 56v90h80v-50h60V170l22-44 22 44v80h70v50z"/>
+            <rect class="s03-win" x="590" y="130" width="10" height="22" rx="5" fill="#55DDE0"/><rect class="s03-win" x="458" y="170" width="8" height="18" rx="4" fill="#E8FFFF" style="animation-delay:-1.6s"/><rect class="s03-win" x="760" y="150" width="8" height="18" rx="4" fill="#16B8B2" style="animation-delay:-2.6s"/>
+          </svg>
+        </div>
+        <div class="s03-bubs" id="s03-bubs"></div>
+      </div>
+      <div class="s03-bubs fast" id="s03-fast"></div>
+      <div class="s03-glow"></div><div class="s03-gold"></div>
+    </div>
+
+    <div class="s03-flow">
+      <!-- PARTIE I : THE LOST MERMAID KINGDOM -->
+      <div class="s03-wrap">
+        <header class="s03-hero">
+          <h1 class="s03-title">Deep Beneath the Waves...</h1>
+          <p class="s03-lead">Somewhere beneath the ocean, there lived a girl who believed she belonged to the sea.</p>
+          <p class="s03-sig">Sema,The Mermaid of the Seven Seas</p>
+          <div class="s03-cue" aria-hidden="true">&#8595;</div>
+        </header>
+
+        <!-- #PROFIL SIRÈNE : modifie les valeurs ici -->
+        <article class="s03-tablet s03-reveal" aria-label="Registre royal des Sept Mers">
+          <div class="s03-pearl" aria-hidden="true"><svg viewBox="8 4 52 46"><path d="M30 30a2 2 0 0 1 4 0a5 5 0 0 1-10 0a9 9 0 0 1 18 0a14 14 0 0 1-28 0a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <h2>Register of the Deep</h2>
+          <ul class="s03-reg">
+            <li><span class="k">Name</span><span class="v">Sema</span></li>
+            <li><span class="k">Species</span><span class="v">Mermaid</span></li>
+            <li><span class="k">Kingdom</span><span class="v">The Seven Seas</span></li>
+            <li><span class="k">Residence</span><span class="v">Underwater Palace</span></li>
+            <li><span class="k">Status</span><span class="v">Guardian of the Ocean</span></li>
+            <li><span class="k">warning</span><span class="v">she is so smart and have jealouse bf </span></li>
+          </ul>
+        </article>
+        <div class="s03-gap"></div>
+      </div>
+
+      <!-- TRANSITION : la défilement de ce bloc pilote la remontée (js/section03.js) -->
+      <div class="s03-ascent" id="s03-ascent"><p class="s03-ascent-text s03-reveal">Rising toward the light...</p></div>
+
+      <!-- PARTIE II : THE LAST SUNSET -->
+      <div class="s03-beach" id="s03-beach">
+        <div class="s03-sky"><div class="s03-sun"></div></div>
+        <div class="s03-water"><div class="s03-glint"><i style="--t:6%;--w:60px;--d:-0s"></i><i style="--t:20%;--w:90px;--d:-0.8s"></i><i style="--t:36%;--w:120px;--d:-1.6s"></i><i style="--t:54%;--w:150px;--d:-0.4s"></i><i style="--t:72%;--w:180px;--d:-2.2s"></i><i style="--t:88%;--w:210px;--d:-1.2s"></i></div></div>
+        <svg class="s03-wave w1" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q100 0 200 22T400 22T600 22T800 22T1000 22T1200 22T1400 22T1600 22V60H0Z"/></svg><svg class="s03-wave w2" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q100 0 200 22T400 22T600 22T800 22T1000 22T1200 22T1400 22T1600 22V60H0Z"/></svg>
+        <div class="s03-sand"></div>
+        <svg class="s03-wave w3" viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q100 0 200 22T400 22T600 22T800 22T1000 22T1200 22T1400 22T1600 22V60H0Z"/></svg>
+        <div class="s03-palm l" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#s03-palm"/></svg></div>
+        <div class="s03-palm r" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="#s03-palm"/></svg></div>
+        <svg class="s03-shell" style="left:18%;top:86%;transform:rotate(-12deg)" viewBox="-14 -14 28 28" aria-hidden="true"><use href="#s03-star"/></svg><svg class="s03-shell" style="left:70%;top:90%;transform:rotate(8deg)" viewBox="-14 -14 28 28" aria-hidden="true"><use href="#s03-shell"/></svg><svg class="s03-shell" style="left:86%;top:84%;transform:rotate(20deg)" viewBox="-14 -14 28 28" aria-hidden="true"><use href="#s03-star"/></svg><svg class="s03-shell" style="left:40%;top:95%;transform:rotate(-6deg)" viewBox="-14 -14 28 28" aria-hidden="true"><use href="#s03-shell"/></svg>
+        <div class="s03-bt">
+          <h2 class="s03-reveal">Even Mermaids Need a Vacation...</h2>
+          <p>After centuries beneath the waves, even the Queen of the Ocean deserves a little sunset.</p>
+        </div>
+      </div>
+
+      <div class="s03-after">
+        <div class="s03-wrap">
+          <aside class="s03-note s03-reveal" aria-label="Message personnel">
+            <h3>A message in a bottle</h3>
+            <p id="s03-msg"></p>
+            <span class="sg" id="s03-sign"></span>
+          </aside>
+
+          <div class="s03-final">
+            <p class="s03-quote"><span class="s03-reveal" style="--i:0">Some people belong to the land.</span><span class="s03-reveal" style="--i:1">Some belong to the stars.</span><span class="s03-reveal" style="--i:2">But you?</span><span class="s03-reveal" style="--i:3">You've always belonged to the sea.</span></p>
+            <p class="s03-hb s03-reveal">Happy Birthday, Mermaid Queen.</p>
+            <button id="s03-next" class="s03-btn s03-reveal" type="button">chapter 4 &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- #SECTION 05 : Gotham's Two Shadows (affichée par js/section05.js quand la Section 04 envoie "samsoma:section-04-finished") -->
+  <section id="section-05" class="s05" hidden aria-label="Section 05 : Gotham’s Two Shadows">
+    <div class="s05-bg" id="s05-bg" aria-hidden="true">
+      <div class="s05-night">
+        <!-- FIRST HALF BACKGROUND IMAGE: INSERT MY GOTHAM ROOFTOP IMAGE HERE -->
+        <!-- (path to edit: --s05-roof-img at the top of css/section05.css; the div below must stay) -->
+        <div class="s05-bgimg roof"><img src="assets/baby/b2.png" alt=""></div>
+        <div class="s05-shade roof"></div>
+        <div class="s05-cloud c1"></div><div class="s05-cloud c2"></div><div class="s05-cloud c3"></div>
+        <div class="s05-fog"></div><div class="s05-fog f2"></div>
+        <canvas class="s05-rain" id="s05-rain"></canvas>
+      </div>
+      <div class="s05-warm">
+        <!-- SECOND HALF BACKGROUND IMAGE: INSERT MY ROMANTIC APARTMENT IMAGE HERE -->
+        <!-- (path to edit: --s05-home-img at the top of css/section05.css; the div below must stay) -->
+        <div class="s05-bgimg home"><img src="assets/baby/b4.png" alt=""></div>
+        <div class="s05-shade home"></div>
+      </div>
+    </div>
+
+    <div class="s05-flow">
+      <!-- PARTIE 01 : THE DARK KNIGHT & THE CAT -->
+      <div class="s05-wrap">
+        <header class="s05-hero">
+          <p class="s05-kicker">Chapter five</p>
+          <h1 class="s05-title">Gotham’s Two Shadows</h1>
+          <p class="s05-lead">Night fell over Gotham. Somewhere above the rain, two shadows were waiting.</p>
+          <div class="s05-cue" aria-hidden="true">&#8595;</div>
+        </header>
+
+        <!-- #BAT-SIGNAL : le nom projeté dans les nuages se change ici (<span>) -->
+        <div class="s05-signal" id="s05-signal" aria-hidden="true">
+          <div class="s05-beam"></div>
+          <div class="s05-spot"><span>SEMA</span></div>
+          <div class="s05-lamp"></div>
+        </div>
+        <p class="s05-tag s05-reveal">Every city has its legends. Gotham has two.</p>
+        <p class="s05-cap s05-reveal">Tonight, Gotham is calling its own heroine.</p>
+      </div>
+
+      <div class="s05-rooftop">
+        <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Batman et Catwoman, de dos, sur un toit face à Gotham">
+          <path d="M-2000 330H2800V420H-2000Z" fill="#05070f"/>
+          <rect x="-2000" y="318" width="4800" height="14" fill="#0b0f1e"/>
+          <rect x="-2000" y="316" width="4800" height="2" fill="#6a5cb0" opacity=".35"/>
+          <rect x="70" y="270" width="46" height="48" fill="#080b17"/><rect x="62" y="264" width="62" height="8" fill="#0b0f1e"/>
+          <path d="M640 318V210M640 210l-10 24M640 210l10 24" stroke="#0b0f1e" stroke-width="4" fill="none"/>
+          <circle class="s05-beacon" cx="640" cy="206" r="4" fill="#ff4a4a"/>
+          <!-- Batman (Nessim) -->
+          <g stroke="#6a5cb0" stroke-opacity=".5" stroke-width="1">
+            <path class="s05-cape" d="M340 150Q326 250 312 318H410Q394 240 380 150Z" fill="#090b13"/>
+            <path d="M349 130L346 106 357 123ZM371 130L374 106 363 123Z" fill="#090b13"/>
+            <circle cx="360" cy="140" r="14" fill="#090b13"/>
+          </g>
+          <!-- Catwoman (Sema) -->
+          <g stroke="#9a7ae0" stroke-opacity=".55" stroke-width="1">
+            <path class="s05-tail" d="M458 304Q506 296 494 254Q486 226 506 214" stroke-width="5" stroke="#0e0a18" stroke-opacity="1" fill="none" stroke-linecap="round"/>
+            <path d="M436 162Q428 240 430 318H460Q464 240 456 162Z" fill="#0e0a18"/>
+            <path d="M436 148L434 126 444 139ZM454 148L456 126 447 139Z" fill="#0e0a18"/>
+            <circle cx="445" cy="156" r="12" fill="#0e0a18"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="s05-roofbody">
+        <div class="s05-wrap">
+          <div class="s05-dlg">
+            <p class="s05-reveal"><b>Sema</b>why did u light the signal for me?</p>
+            <p class="s05-reveal"><b>Nessim</b>what is the hour rn my cat</p>
+            <p class="c s05-reveal"><b>Sema</b> the hour of justice ofc</p>
+            <p class="s05-reveal"><b>Nessim</b>no stupid its 12 am ,Happy Birthday my hero</p>
+            <p class="c s05-reveal"><b>Sema</b>so cute but dont use the light of signal for stuff like this again brainless</p>
+            <p class="c s05-reveal"><b>Nessim</b>god help me</p>
+          </div>
+
+          <!-- #PHOTOS : remplace les fichiers dans assets/gotham/ (ou change data-photo). Tant que le fichier est absent, un repère pointillé doré s'affiche. -->
+          <div class="s05-files">
+            <figure class="s05-file b s05-reveal" style="margin:0">
+              <!-- BATMAN PHOTO: INSERT NESSIM'S PHOTO HERE -->
+              <div class="s05-ph"><img data-photo="assets/baby/batman.png" data-label="BATMAN · NESSIM" data-w="400" data-h="500" alt="Nessim en Batman" loading="lazy" decoding="async"></div>
+              <h3>nightwing</h3><p>Nessim.he is so strong but weak against sema.</p>
+            </figure>
+            <figure class="s05-file c s05-reveal" style="margin:0">
+              <!-- CATWOMAN PHOTO: INSERT SEMA'S PHOTO HERE -->
+              <div class="s05-ph"><img data-photo="assets/baby/catwoman.png" data-label="CATWOMAN · SEMA" data-w="400" data-h="500" alt="Sema en Catwoman" loading="lazy" decoding="async"></div>
+              <h3>batgirl</h3><p>She can save Gotham, but not even 1 AZN</p>
+            </figure>
+          </div>
+          <figure class="s05-duo s05-reveal" style="margin-left:auto;margin-right:auto">
+            <!-- BATMAN AND CATWOMAN PHOTO: INSERT OUR PHOTO HERE -->
+            <div class="s05-ph wide"><img data-photo="assets/baby/together.png" data-label="NESSIM &amp; SEMA TOGETHER" data-w="800" data-h="500" alt="Nessim et Sema ensemble" loading="lazy" decoding="async"></div>
+            <p>Two shadows. One rooftop.</p>
+          </figure>
+        </div>
+      </div>
+
+      <!-- TRANSITION : le défilement de ce bloc pilote le passage toit -> appartement (js/section05.js) -->
+      <div class="s05-ascent" id="s05-ascent"><p class="s05-ascent-text s05-reveal">The rain follows them home…</p></div>
+
+      <!-- PARTIE 02 : BEHIND THE MASKS -->
+      <div class="s05-home">
+        <div class="s05-wrap">
+          <h2 class="s05-h s05-reveal">Nessim want attention too just like Gotham </h2>
+          <p class="s05-sub s05-reveal">Gotham might need Batman and Catwoman,but tonight, the city can wait.</p>
+
+          <div class="s05-scene s05-reveal">
+            <svg viewBox="0 0 800 480" role="img" aria-label="Appartement chaleureux avec une grande fenêtre sous la pluie, un canapé et deux masques sur la table">
+              <defs>
+                <linearGradient id="s05-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2015"/><stop offset="1" stop-color="#1f100b"/></linearGradient>
+                <linearGradient id="s05-nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1030"/><stop offset="1" stop-color="#3a2a6b"/></linearGradient>
+                <radialGradient id="s05-lg"><stop offset="0" stop-color="#ffb35c" stop-opacity=".75"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+                <pattern id="s05-p1" width="36" height="70" patternUnits="userSpaceOnUse"><path d="M8 6l-3 22M26 40l-3 22" stroke="#bcd0ff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></pattern>
+                <pattern id="s05-p2" width="52" height="90" patternUnits="userSpaceOnUse"><path d="M12 10l-4 30M38 56l-4 28" stroke="#d8e4ff" stroke-width="1" stroke-linecap="round" opacity=".4"/></pattern>
+                <clipPath id="s05-wc"><rect x="110" y="40" width="580" height="250"/></clipPath>
+              </defs>
+              <rect width="800" height="480" fill="url(#s05-wall)"/>
+              <!-- grande fenêtre sur Gotham -->
+              <g clip-path="url(#s05-wc)">
+                <rect x="110" y="40" width="580" height="250" fill="url(#s05-nt)"/>
+                <g transform="translate(110 40)"><svg id="s05-wsky" width="580" height="250" viewBox="0 0 580 250"></svg></g>
+                <rect class="s05-rn" x="110" y="-30" width="580" height="360" fill="url(#s05-p1)"/>
+                <rect class="s05-rn s2" x="110" y="-50" width="580" height="380" fill="url(#s05-p2)"/>
+                <path d="M110 40h300L250 290H110z" fill="#fff" opacity=".05"/>
+              </g>
+              <rect x="105" y="35" width="590" height="260" fill="none" stroke="#150a07" stroke-width="12"/>
+              <path d="M400 40v250M110 165h580" stroke="#150a07" stroke-width="7"/>
+              <rect x="92" y="292" width="616" height="14" rx="3" fill="#2a160d"/>
+              <!-- sol, tapis, lampe -->
+              <rect y="430" width="800" height="50" fill="#1a0d08"/>
+              <ellipse cx="340" cy="452" rx="270" ry="18" fill="#5a2430" opacity=".7"/>
+              <circle class="s05-glow" cx="58" cy="210" r="170" fill="url(#s05-lg)"/>
+              <path d="M58 215V440" stroke="#120804" stroke-width="5"/><path d="M30 172H86L74 215H42Z" fill="#ffcf8a"/>
+              <!-- canapé -->
+              <rect x="130" y="285" width="430" height="120" rx="34" fill="#5a2e2a"/>
+              <rect x="120" y="350" width="450" height="80" rx="26" fill="#6e3a33"/>
+              <rect x="96" y="320" width="52" height="112" rx="24" fill="#5a2e2a"/><rect x="542" y="320" width="52" height="112" rx="24" fill="#5a2e2a"/>
+              <!-- Nessim & Sema -->
+              <path d="M240 400V330Q240 292 282 292Q326 292 330 330V400Z" fill="#232634"/>
+              <circle cx="285" cy="268" r="24" fill="#c58d68"/>
+              <path d="M262 266Q262 240 288 242Q312 244 308 268Q298 254 262 266Z" fill="#15110f"/>
+              <path d="M345 405V342Q345 304 385 304Q428 304 432 342V405Z" fill="#4a2f66"/>
+              <circle cx="372" cy="284" r="22" fill="#d5a07c"/>
+              <path d="M349 286Q346 258 374 258Q400 260 396 288L400 332Q384 324 378 300Q360 296 349 286Z" fill="#120a14"/>
+              <path d="M215 395Q300 370 440 380L450 430H205Z" fill="#8a3a44"/>
+              <!-- table + masques -->
+              <rect x="604" y="430" width="176" height="12" rx="4" fill="#3b2113"/><path d="M620 442V476M764 442V476" stroke="#3b2113" stroke-width="6"/>
+              <g transform="translate(655 402)"><path d="M-30 6L-26-22-14-10Q0-14 14-10L26-22 30 6Q22 26 0 28Q-22 26-30 6Z" fill="#0b0b12" stroke="#8a8aa0" stroke-width=".8"/><path d="M-20 4L-6 8-8 13-20 10ZM20 4L6 8 8 13 20 10Z" fill="#3a2216"/></g>
+              <g transform="translate(730 404)"><path d="M-28 4L-24-24-10-8Q0-11 10-8L24-24 28 4Q20 22 0 22Q-20 22-28 4Z" fill="#1a0f24" stroke="#c9a0e0" stroke-width=".8"/><path d="M-19 3L-6 7-8 12-19 9ZM19 3L6 7 8 12 19 9Z" fill="#3a2216"/></g>
+            </svg>
+          </div>
+
+          <!-- #PHOTO ROMANTIQUE : remplace assets/gotham/romantic.jpg -->
+          <figure class="s05-frame s05-reveal" style="margin-bottom:0">
+            <div class="s05-ph wide"><img data-photo="assets/baby/romantic.png" data-label="BATMAN &amp; CATWOMAN · ROMANTIC" data-w="800" data-h="500" alt="Nessim et Sema, moment romantique" loading="lazy" decoding="async"></div>
+          </figure>
+          <p class="s05-cap2 s05-reveal">Masks off. Just us.</p>
+
+          <div class="s05-end">
+            <p class="l1 s05-reveal">The world knows nightwing and Batgirl.</p>
+            <p class="l2 s05-reveal">But nobody knows the story behind <em>Nessim</em> and <em>Sema</em>.</p>
+          </div>
+        </div>
+      </div>
+      <button id="s06-entry" class="s06-entry" type="button">chapter 6 &rarr;</button>
+    </div>
+  </section>
+<section id="section-06" class="s06" hidden aria-label="Section 06 : Our Little Soundtrack">
+    <div class="s06-bg" aria-hidden="true">
+      <div class="s06-staff a"></div><div class="s06-staff b"></div><div class="s06-staff c"></div>
+      <div id="s06-notes"></div>
+    </div>
+
+    <div class="s06-inner">
+      <p class="s06-kicker">Chapter six</p>
+      <h1 class="s06-title">Lana Del Rey Obsession</h1>
+      <!-- INTRO TEXT HERE -->
+      <p class="s06-tag">Some people listen to Lana, but you, Sema, feel every word as if it was written just for you. Her music reaches your heart before it even touches your ears. And maybe that's one of the things I love most about you: the way you find beauty in every little thing, and turn even a simple song into a whole world of feelings. I wish I could write something that would make your heart feel the way her songs do. </p>
+
+      <div class="s06-list">
+
+        <!-- ============ SONG 1 ============ -->
+        <article class="s06-card s06-reveal">
+          <!-- SONG 1 IMAGE HERE (change the data-photo path) -->
+          <div class="s06-pic"><img data-photo="assets/music/sl.png" data-fallback="assets/music/s1.png" data-label="SONG 1" alt="Picture for song 1" decoding="async"></div>
+          <div class="s06-meta">
+            <span class="s06-num">Song 01</span>
+            <!-- SONG 1 TITLE HERE -->
+            <h2 class="s06-song">Say yes to heaven</h2>
+            <!-- SONG 1 ARTIST HERE -->
+            <p class="s06-artist">Lana Del Rey </p>
+            <!-- SONG 1 DESCRIPTION HERE -->
+            <p class="s06-desc">Some songs sound like a dream, and this one feels like you. If I could choose one place to stay forever, it would be somewhere between your smile and the moments we share. Maybe heaven isn't a place after all… maybe it's a feeling.</p>
+          </div>
+          <div class="s06-player">
+            <!-- SONG 1 AUDIO FILE HERE (change the src path) -->
+            <audio preload="metadata" src="assets/music/l1.mp3" data-fallback="assets/music/s1.mp3"></audio>
+            <div class="s06-ctrl">
+              <button type="button" class="s06-btn s06-play">Play</button>
+              <button type="button" class="s06-btn stop s06-stop">Stop</button>
+              <span class="s06-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="s06-prog">
+              <input class="s06-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek song 1">
+              <span class="s06-time">0:00 / 0:00</span>
+            </div>
+            <p class="s06-err" hidden></p>
+          </div>
+        </article>
+
+        <!-- ============ SONG 2 ============ -->
+        <article class="s06-card s06-reveal">
+          <!-- SONG 2 IMAGE HERE (change the data-photo path) -->
+          <div class="s06-pic"><img data-photo="assets/music/s2.png" data-label="SONG 2" alt="Picture for song 2" decoding="async"></div>
+          <div class="s06-meta">
+            <span class="s06-num">Song 02</span>
+            <!-- SONG 2 TITLE HERE -->
+            <h2 class="s06-song">Diet Mountain Dew</h2>
+            <!-- SONG 2 ARTIST HERE -->
+            <p class="s06-artist">Lana Del Rey </p>
+            <!-- SONG 2 DESCRIPTION HERE -->
+            <p class="s06-desc">You have this way of making everything feel exciting, like every little moment with you is an adventure I never want to end. You're my favourite kind of trouble.</p>
+          </div>
+          <div class="s06-player">
+            <!-- SONG 2 AUDIO FILE HERE (change the src path) -->
+            <audio preload="metadata" src="assets/music/s2.mp3"></audio>
+            <div class="s06-ctrl">
+              <button type="button" class="s06-btn s06-play">Play</button>
+              <button type="button" class="s06-btn stop s06-stop">Stop</button>
+              <span class="s06-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="s06-prog">
+              <input class="s06-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek song 2">
+              <span class="s06-time">0:00 / 0:00</span>
+            </div>
+            <p class="s06-err" hidden></p>
+          </div>
+        </article>
+
+        <!-- ============ SONG 3 ============ -->
+        <article class="s06-card s06-reveal">
+          <!-- SONG 3 IMAGE HERE (change the data-photo path) -->
+          <div class="s06-pic"><img data-photo="assets/music/s3.png" data-label="SONG 3" alt="Picture for song 3" decoding="async"></div>
+          <div class="s06-meta">
+            <span class="s06-num">Song 03</span>
+            <!-- SONG 3 TITLE HERE -->
+            <h2 class="s06-song">Young and Beautiful</h2>
+            <!-- SONG 3 ARTIST HERE -->
+            <p class="s06-artist">Lana Del Rey </p>
+            <!-- SONG 3 DESCRIPTION HERE -->
+            <p class="s06-desc">One day, the years will pass, the seasons will change, and everything around us will look different. But I hope I'll still be looking at you with the same eyes, choosing you every single time</p>
+          </div>
+          <div class="s06-player">
+            <!-- SONG 3 AUDIO FILE HERE (change the src path) -->
+            <audio preload="metadata" src="assets/music/s3.mp3"></audio>
+            <div class="s06-ctrl">
+              <button type="button" class="s06-btn s06-play">Play</button>
+              <button type="button" class="s06-btn stop s06-stop">Stop</button>
+              <span class="s06-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="s06-prog">
+              <input class="s06-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek song 3">
+              <span class="s06-time">0:00 / 0:00</span>
+            </div>
+            <p class="s06-err" hidden></p>
+          </div>
+        </article>
+
+        <!-- ============ SONG 4 ============ -->
+        <article class="s06-card s06-reveal">
+          <!-- SONG 4 IMAGE HERE (change the data-photo path) -->
+          <div class="s06-pic"><img data-photo="assets/music/s4.png" data-label="SONG 4" alt="Picture for song 4" decoding="async"></div>
+          <div class="s06-meta">
+            <span class="s06-num">Song 04</span>
+            <!-- SONG 4 TITLE HERE -->
+            <h2 class="s06-song">Summertime Sadness</h2>
+            <!-- SONG 4 ARTIST HERE -->
+            <p class="s06-artist">Lana Del Rey </p>
+            <!-- SONG 4 DESCRIPTION HERE -->
+            <p class="s06-desc">Even the saddest summer would become my favourite memory if I got to spend it with you. And if I could keep one moment forever, I'd choose one with you in it.</p>
+          </div>
+          <div class="s06-player">
+            <!-- SONG 4 AUDIO FILE HERE (change the src path) -->
+            <audio preload="metadata" src="assets/music/s4.mp3"></audio>
+            <div class="s06-ctrl">
+              <button type="button" class="s06-btn s06-play">Play</button>
+              <button type="button" class="s06-btn stop s06-stop">Stop</button>
+              <span class="s06-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="s06-prog">
+              <input class="s06-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek song 4">
+              <span class="s06-time">0:00 / 0:00</span>
+            </div>
+            <p class="s06-err" hidden></p>
+          </div>
+        </article>
+
+        <!-- ============ SONG 5 ============ -->
+        <article class="s06-card s06-reveal">
+          <!-- SONG 5 IMAGE HERE (change the data-photo path) -->
+          <div class="s06-pic"><img data-photo="assets/music/s5.png" data-label="SONG 5" alt="Picture for song 5" decoding="async"></div>
+          <div class="s06-meta">
+            <span class="s06-num">Song 05</span>
+            <!-- SONG 5 TITLE HERE -->
+            <h2 class="s06-song">Brooklyn Baby</h2>
+            <!-- SONG 5 ARTIST HERE -->
+            <p class="s06-artist">Lana Del Rey </p>
+            <!-- SONG 5 DESCRIPTION HERE -->
+            <p class="s06-desc">You know what I love about you, Sema? You never try to be like anyone else. You have your own little world, your own weirdness, your own magic. And honestly, I love how u want to change urself to the better and become the best version of you. I just hope I get to be part of that world for a very long time.
+</p>
+          </div>
+          <div class="s06-player">
+            <!-- SONG 5 AUDIO FILE HERE (change the src path) -->
+            <audio preload="metadata" src="assets/music/s5.mp3"></audio>
+            <div class="s06-ctrl">
+              <button type="button" class="s06-btn s06-play">Play</button>
+              <button type="button" class="s06-btn stop s06-stop">Stop</button>
+              <span class="s06-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="s06-prog">
+              <input class="s06-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek song 5">
+              <span class="s06-time">0:00 / 0:00</span>
+            </div>
+            <p class="s06-err" hidden></p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CLOSING LINE HERE -->
+      <p class="s06-end s06-reveal">And every song still sounds like you bcz you are my lana , Happy Birthday My Love </p>
+    </div>
+     <button id="s06-next" class="s06-entry" type="button">chapter 7 &rarr;</button>
+  </section>
+
+
+  <section id="section-07" class="s07" hidden aria-label="Section 07 : une lettre de Nessim">
+    <div class="s07-bg" id="s07-bg" aria-hidden="true"></div>
+    <div class="s07-stage">
+      <header class="s07-head">
+        <p class="s07-kicker">Chapter seven</p>
+        <h1 class="s07-title">A letter for Sema</h1>
+      </header>
+
+      <div class="s07-env" aria-hidden="true">
+        <div class="s07-back"></div>
+        <div class="s07-paper"><span>For Sema&hellip;</span></div>
+        <div class="s07-pocket"><i></i></div>
+        <div class="s07-flapwrap"><i></i></div>
+        <div class="s07-seal" id="s07-seal"></div>
+      </div>
+
+      <div class="s07-foot">
+        <p class="s07-sub">Written with love, just for you.</p>
+        <button id="s07-open" class="s07-btn" type="button" style="margin-top:1.4rem">Open my letter</button>
+      </div>
+    </div>
+
+    <div class="s07-read">
+      <article class="s07-sheet" aria-label="Lettre de Nessim">
+        <h2 class="s07-to" id="s07-to"></h2>
+        <div class="s07-body" id="s07-body"></div>
+        <div class="s07-rule s07-reveal"></div>
+        <p class="s07-from s07-reveal"><span id="s07-sign"></span><b id="s07-name"></b></p>
+      </article>
+      <p class="s07-fin s07-reveal">Happy Birthday, my love &#128153;</p>
+    </div>
+  </section>
+  
+  <script src="js/snow.js"></script>
+  <script src="js/cinema.js"></script>
+  <script src="js/section01.js"></script>
+  <script src="js/section02.js"></script>
+  <script src="js/section03.js"></script>
+  <script src="js/section05.js"></script>
+  <script src="js/section06.js"></script>
+  <script src="js/section07.js"></script>
+  <script src="js/finale.js"></script>
+</body>
+
+</html>

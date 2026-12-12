@@ -1,0 +1,150 @@
+/* ==========================================================================
+   SAMSOMA — buttons.css : CONTRASTE & VISIBILITÉ DE TOUS LES BOUTONS
+   À charger EN DERNIER (après finale.css). Ne touche ni fonds, ni animations,
+   ni layouts, ni JS : uniquement l'apparence des boutons.
+   Chaque section garde sa propre palette (variables --bt-* par section).
+   ========================================================================== */
+
+/* ---------- 1. Boutons de chapitre : forme / taille communes ---------- */
+button.s01-btn,button.s02-btn,button.s03-btn,button.s06-entry,button.s07-btn{
+  --bt-a:#2f3f86;--bt-b:#1d2a5c;--bt-fg:#fbe8b8;--bt-bd:#e8c98a;
+  --bt-ring:rgba(255,255,255,.5);--bt-sh:rgba(0,0,0,.45);
+  --bt-ha:#f6dfaa;--bt-hb:#e8c98a;--bt-hfg:#2a1b08;
+
+  font:700 .82rem var(--font-body,system-ui,sans-serif);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  line-height:1.2;
+  text-align:center;
+  min-height:52px;
+  padding:1rem 2.6rem;
+  border-radius:999px;
+  border:2px solid var(--bt-bd);
+  color:var(--bt-fg);
+  background:linear-gradient(135deg,var(--bt-a),var(--bt-b));
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+  box-shadow:0 12px 28px var(--bt-sh),0 0 0 4px var(--bt-ring),inset 0 1px 0 rgba(255,255,255,.25);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .45s var(--ease-cine),color .35s var(--ease-cine),border-color .35s var(--ease-cine),
+             transform .35s var(--ease-cine),box-shadow .35s var(--ease-cine),opacity 1s var(--ease-cine);
+}
+button.s01-btn:hover,button.s02-btn:hover,button.s03-btn:hover,button.s06-entry:hover,button.s07-btn:hover{
+  background:linear-gradient(135deg,var(--bt-ha),var(--bt-hb));
+  color:var(--bt-hfg);
+  text-shadow:none;
+  transform:translateY(-3px);
+  box-shadow:0 18px 38px var(--bt-sh),0 0 0 5px var(--bt-ring),inset 0 1px 0 rgba(255,255,255,.5);
+}
+button.s01-btn:active,button.s02-btn:active,button.s03-btn:active,button.s06-entry:active,button.s07-btn:active{
+  transform:translateY(1px) scale(.98);
+  box-shadow:0 6px 14px var(--bt-sh),0 0 0 3px var(--bt-ring);
+  transition-duration:.12s;
+}
+button.s01-btn:focus-visible,button.s02-btn:focus-visible,button.s03-btn:focus-visible,
+button.s06-entry:focus-visible,button.s07-btn:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:4px;
+  box-shadow:0 12px 28px var(--bt-sh),0 0 0 4px var(--bt-ring),0 0 0 8px rgba(20,20,40,.7);
+}
+button.s01-btn:disabled,button.s02-btn:disabled,button.s03-btn:disabled,button.s06-entry:disabled,button.s07-btn:disabled{
+  opacity:.6;cursor:default;transform:none;
+}
+
+/* ---------- 2. Palette par section ---------- */
+/* CH.01 — fond clair d'hiver : marine profond + liseré or + anneau blanc */
+button.s01-btn{
+  --bt-a:#33458f;--bt-b:#1b285a;--bt-fg:#fdebbd;--bt-bd:#e8c98a;
+  --bt-ring:rgba(255,255,255,.7);--bt-sh:rgba(20,30,70,.5);
+  --bt-ha:#f8e3ae;--bt-hb:#e8c98a;--bt-hfg:#2a1b08;
+}
+/* CH.02 — royaume gothique : bordeaux + or */
+button.s02-btn{
+  --bt-a:#a3202f;--bt-b:#5d0e1a;--bt-fg:#f8e7bf;--bt-bd:#d9b877;
+  --bt-ring:rgba(217,184,119,.25);--bt-sh:rgba(0,0,0,.65);
+  --bt-ha:#f6e3b8;--bt-hb:#d9b877;--bt-hfg:#2a0a10;
+}
+/* CH.03 — plage / coucher de soleil (fond pêche clair) : prune sombre, texte crème */
+button.s03-btn{
+  --bt-a:#a33a56;--bt-b:#6d3040;--bt-fg:#fff4e0;--bt-bd:#fff1d6;
+  --bt-ring:rgba(255,255,255,.6);--bt-sh:rgba(110,40,50,.45);
+  --bt-ha:#c24c6d;--bt-hb:#8e2f47;--bt-hfg:#ffffff;
+  margin-top:3.4rem; /* la règle d'origine « margin-top:3.4rem color blue » était invalide et ignorée */
+}
+/* Boutons s06-entry (chapitre 6 et 7) — bleu nuit */
+button.s06-entry{
+  --bt-a:#5b92e6;--bt-b:#2f5fb0;--bt-fg:#ffffff;--bt-bd:#d6e4ff;
+  --bt-ring:rgba(143,184,240,.3);--bt-sh:rgba(0,0,0,.55);
+  --bt-ha:#dbe8ff;--bt-hb:#a9c8f7;--bt-hfg:#0a1a3a;
+}
+/* CH.07 — lettre (prune/rose) : rose poudré, texte prune (même famille que le bouton du final) */
+button.s07-btn{
+  --bt-a:#fbe3ee;--bt-b:#e9a3c6;--bt-fg:#4a1535;--bt-bd:#fff8f0;
+  --bt-ring:rgba(245,220,232,.22);--bt-sh:rgba(0,0,0,.55);
+  --bt-ha:#fff6fa;--bt-hb:#f3b5d2;--bt-hfg:#3a0f2a;
+  text-shadow:none;
+}
+button.s07-btn:hover{box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 0 5px rgba(245,220,232,.3),0 0 34px rgba(233,163,198,.55)}
+
+/* ---------- 3. Invitation (bouton ENTER) ---------- */
+.enter-button{
+  border:2px solid #fff3d0;
+  color:#1f1505;
+  box-shadow:0 14px 36px rgba(232,201,138,.4),0 0 0 4px rgba(232,201,138,.18),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.enter-button:active{transform:translateY(1px) scale(.98)}
+.enter-button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.enter-button:disabled{opacity:.6;cursor:default}
+
+/* ---------- 4. Lecteur audio (Section 06) ---------- */
+.s06-btn{border:2px solid #d6e4ff;color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 0 3px rgba(143,184,240,.18),inset 0 1px 0 rgba(255,255,255,.25)}
+.s06-btn:hover{background:linear-gradient(180deg,#6aa0f0,#3a6fc4)}
+.s06-btn.stop{
+  background:rgba(214,228,255,.1);
+  border:2px solid rgba(214,228,255,.75);
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.s06-btn.stop:hover{background:rgba(214,228,255,.22);border-color:#fff}
+.s06-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.s06-btn:disabled{opacity:.5}
+
+/* ---------- 5. Final : Skip, musique, bouton principal ---------- */
+.fn-skip{
+  color:#fff4f8;
+  background:rgba(27,10,36,.78);
+  border:1.5px solid rgba(245,220,232,.8);
+  padding:.5rem 1.1rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+  transition:background .3s ease,color .3s ease,transform .2s ease;
+}
+.fn-skip:hover{background:#f5dce8;color:#3a1236;transform:translateY(-1px)}
+.fn-skip:active{transform:scale(.97)}
+.fn-music{background:rgba(27,10,36,.78);border:1.5px solid rgba(245,220,232,.7);color:#fff4f8;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.fn-music-btn{border:2px solid #fff8f0}
+.fn-cta-btn{color:#4a1535;border:2px solid #fff8f0}
+.fn-cta-btn:disabled{opacity:.65;cursor:wait;animation:none}
+
+/* ---------- 6. Mobile ---------- */
+@media (max-width:768px){
+  button.s01-btn,button.s02-btn,button.s03-btn,button.s06-entry,button.s07-btn{
+    font-size:.78rem;letter-spacing:.16em;padding:.95rem 2.1rem;min-height:50px;max-width:calc(100% - 2rem);
+  }
+  .s06-btn{min-height:48px}
+  .fn-skip{padding:.55rem 1rem}
+}
+
+/* ---------- 7. FIX : bouton « chapter 7 » (#s06-next) invisible tant qu'il n'est pas survolé ----------
+   Cause : #s06-next est un enfant direct de #section-06, APRÈS .s06-inner, et n'est pas positionné.
+   Le fond .s06-bg (position:fixed, dégradé opaque) est positionné : il se peint AU-DESSUS d'un élément
+   non positionné et cache donc le bouton. Au survol, transform:translateY(-3px) crée un contexte
+   d'empilement qui remonte le bouton au-dessus du fond, d'où l'apparition. Solution : le positionner. */
+#section-06 #s06-next{
+  position:relative;
+  z-index:3;               /* au-dessus de .s06-bg ; .s06-inner est à 2 */
+  opacity:1;
+  visibility:visible;
+  margin-bottom:5rem;      /* respiration en bas du défilement, sans toucher au reste */
+}

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   SAMSOMA — style.css : SCENE 00 · LE COUNTDOWN CINÉMATIQUE
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Manrope:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap');
+
+/* ------------------------------ Écran ---------------------------------- */
+.countdown-screen{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  color:#eaf4ff;
+  background:
+    radial-gradient(120% 90% at 50% 118%, #16508f 0%, rgba(22,80,143,0) 55%),
+    radial-gradient(100% 80% at 80% -10%, #14306b 0%, rgba(20,48,107,0) 60%),
+    linear-gradient(180deg,#060b1d 0%,#0a1e3f 55%,#123a6b 100%);
+  transition:opacity .6s var(--ease-swift), box-shadow 1.6s var(--ease-cine);
+}
+/* étoiles + vignettage cinéma */
+.countdown-screen::before{
+  content:"";
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 32% 12%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 30%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 71% 16%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(2px 2px at 86% 34%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 44% 44%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 8% 58%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 93% 62%, rgba(255,255,255,.5), transparent 60%);
+  animation:starTwinkle 5s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle{from{opacity:.55}to{opacity:1}}
+.countdown-screen::after{
+  content:"";
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(2,4,12,.55) 100%);
+}
+
+/* lueur chaude de célébration à la fin */
+.countdown-screen.is-finished{
+  box-shadow:inset 0 0 220px rgba(255,205,130,.4);
+}
+
+/* sortie vers l'invitation */
+.countdown-screen.is-leaving{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* ------------------------------ Contenu --------------------------------- */
+.countdown-content{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4.5vmin;
+  transition:opacity .8s var(--ease-cine), transform .8s var(--ease-cine);
+}
+.countdown-screen.is-loading .countdown-content{opacity:0;transform:scale(.96)}
+
+/* --------------------------- Cadre memes -------------------------------- */
+.meme-frame{
+  position:relative;
+  width:min(44vmin,330px);
+  aspect-ratio:1;
+  filter:drop-shadow(0 26px 50px rgba(0,0,0,.5));
+}
+.meme{
+  position:absolute;
+  inset:0;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#fff;
+  padding:12px 12px 30px;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  opacity:0;
+  transform:rotate(-9deg) scale(.55) translateY(30px);
+  transition:
+    opacity .45s var(--ease-swift),
+    transform .65s var(--ease-cine);
+  will-change:opacity,transform;
+}
+.meme.is-active{
+  opacity:1;
+  transform:rotate(-3deg) scale(1) translateY(0);
+}
+
+/* ------------------------- Chiffre central ------------------------------ */
+.countdown-number{
+  position:relative;
+  z-index:3;
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(7rem,26vmin,15rem);
+  line-height:.95;
+  letter-spacing:-.02em;
+  background:linear-gradient(180deg,#ffffff 5%,#d9ecff 55%,#8fd0f7 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 8px 34px rgba(90,170,255,.5));
+  will-change:transform,filter,opacity;
+}
+.countdown-number.is-pop{
+  animation:numberPop .92s var(--ease-cine) both;
+}
+@keyframes numberPop{
+  0%{
+    opacity:0;
+    transform:scale(1.9) rotate(-5deg);
+    filter:drop-shadow(0 8px 34px rgba(90,170,255,.5)) blur(18px);
+  }
+  55%{opacity:1}
+  100%{
+    opacity:1;
+    transform:scale(1) rotate(0);
+    filter:drop-shadow(0 8px 34px rgba(90,170,255,.5)) blur(0);
+  }
+}
+.countdown-screen.is-finished .countdown-number{
+  animation:finaleGlow 1.8s var(--ease-cine) infinite alternate;
+}
+@keyframes finaleGlow{
+  from{filter:drop-shadow(0 8px 34px rgba(90,170,255,.5))}
+  to{filter:drop-shadow(0 0 80px rgba(255,215,140,.85))}
+}
+
+/* ------------------------- Cœurs qui tombent ---------------------------- */
+.hearts-layer{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  top:-6vh;
+  display:block;
+  animation-name:heartFall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+  opacity:.9;
+  text-shadow:0 2px 12px rgba(80,160,255,.35);
+  will-change:transform;
+}
+@keyframes heartFall{
+  0%{transform:translate3d(0,-8vh,0) rotate(-8deg)}
+  100%{transform:translate3d(var(--heart-sway,0px),110vh,0) rotate(330deg)}
+}
+
+/* --------------------------- Chargement --------------------------------- */
+.loading-message{
+  position:absolute;
+  bottom:6vh;
+  left:0;
+  right:0;
+  z-index:4;
+  margin:0;
+  text-align:center;
+  font-family:var(--font-body);
+  font-size:.78rem;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:rgba(200,228,255,.7);
+  opacity:0;
+  transition:opacity .5s;
+}
+.countdown-screen.is-loading .loading-message{opacity:1}
+
+/* ------------------------------ Mobile ----------------------------------- */
+@media (max-width:768px){
+  .countdown-content{gap:5vmin}
+  .meme-frame{width:min(58vmin,280px)}
+  .countdown-number{font-size:clamp(6rem,34vmin,10rem)}
+}

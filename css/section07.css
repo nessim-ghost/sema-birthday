@@ -1,0 +1,321 @@
+/* ==========================================================================
+   SAMSOMA — section07.css : CH.06 · LA LETTRE (enveloppe + papier)
+   États pilotés par section07.js : is-opening -> is-rising -> is-reading -> is-gone
+   ========================================================================== */
+
+.s07{
+  background:
+    radial-gradient(120% 100% at 50% 0%, #3c1a33 0%, #241021 48%, #120714 100%);
+  color:#f7e9ef;
+}
+.s07-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+/* pétales */
+.s07-petal{
+  position:absolute;
+  top:-30px;
+  left:var(--x);
+  width:var(--s);
+  height:calc(var(--s) * .82);
+  border-radius:62% 38% 62% 38%;
+  background:var(--c);
+  opacity:.7;
+  animation:petalFall var(--d) linear infinite;
+  animation-delay:var(--dl);
+  will-change:transform;
+}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0)}
+  100%{transform:translate3d(var(--sw,0px),110vh,0) rotate(340deg)}
+}
+/* poussière dorée */
+.s07-spark{
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--s);
+  height:var(--s);
+  border-radius:50%;
+  background:#ffd9a0;
+  box-shadow:0 0 10px #f2b25c;
+  animation:sparkTw var(--d) ease-in-out infinite;
+  animation-delay:var(--dl);
+}
+/* stickers scrapbook (couche fixe derrière le contenu) */
+.s07-deco{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.s07-stk{
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--s);
+  transform:translate(-50%,-50%) rotate(var(--r,0deg));
+  animation:stkFloat var(--d,7s) ease-in-out infinite alternate;
+  animation-delay:calc(var(--i,0) * -.9s);
+  opacity:.92;
+  will-change:transform;
+}
+.s07-stk img{
+  width:100%;
+  height:auto;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));
+}
+@keyframes stkFloat{
+  from{transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateY(-9px)}
+  to{transform:translate(-50%,-50%) rotate(calc(var(--r,0deg) + 3deg)) translateY(9px)}
+}
+@media (max-width:768px){
+  .s07-stk{left:var(--mx,var(--x));top:var(--my,var(--y));width:var(--sm,var(--s))}
+}
+
+/* ------------------------------ Scène ------------------------------------ */
+.s07-stage{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12vh 24px;
+  transition:opacity 1s var(--ease-cine), transform 1s var(--ease-cine), visibility 0s 1s;
+}
+.s07-head .s07-kicker{
+  margin:0;
+  font-size:.74rem;
+  letter-spacing:.5em;
+  text-transform:uppercase;
+  color:#d9a0b8;
+}
+.s07-title{
+  margin:.9rem 0 0;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(2.4rem,6.4vw,4.6rem);
+  color:#ffeef5;
+  text-shadow:0 0 50px rgba(255,143,184,.3);
+}
+
+/* ------------------------------ Enveloppe -------------------------------- */
+.s07-env{
+  position:relative;
+  width:min(86vw,420px);
+  aspect-ratio:1/.68;
+  margin-top:6vh;
+  perspective:1000px;
+  filter:drop-shadow(0 34px 54px rgba(0,0,0,.55));
+}
+.s07-back{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(165deg,#f8ecf1,#e6c8d6);
+  border-radius:10px;
+}
+.s07-paper{
+  position:absolute;
+  left:6%;
+  right:6%;
+  top:7%;
+  bottom:12%;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(#fffdf8,#faf1e2);
+  border-radius:6px;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+  transition:transform 1.25s var(--ease-cine) .1s;
+}
+.s07-paper span{
+  font-family:var(--font-hand);
+  font-size:clamp(1.5rem,4vw,1.9rem);
+  color:#a3546c;
+  transform:rotate(-2deg);
+}
+.s07-pocket{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:linear-gradient(200deg,#f4dbe5,#e0b6c8);
+  clip-path:polygon(0 30%, 50% 66%, 100% 30%, 100% 100%, 0 100%);
+  border-radius:0 0 10px 10px;
+}
+.s07-flapwrap{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  transform-origin:top center;
+  transition:transform 1s var(--ease-swift), opacity .55s ease .45s;
+  will-change:transform;
+}
+.s07-flapwrap i{
+  display:block;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,#f2d3e0,#d6a4ba);
+  clip-path:polygon(0 0, 100% 0, 50% 58%);
+  border-radius:10px 10px 0 0;
+}
+.s07-seal{
+  position:absolute;
+  left:50%;
+  top:56%;
+  z-index:5;
+  width:78px;
+  height:78px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:1.7rem;
+  color:#f7d9a0;
+  background:radial-gradient(circle at 34% 28%, #c22a44, #8e1626 58%, #5d0e1a);
+  box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 3px 8px rgba(255,255,255,.25), inset 0 -5px 10px rgba(0,0,0,.4);
+  transform:translate(-50%,-50%);
+  transition:transform .7s var(--ease-swift), opacity .5s ease;
+}
+/* --- séquence d'ouverture --- */
+.s07.is-opening .s07-seal{
+  transform:translate(-50%,-50%) scale(1.5) rotate(24deg);
+  opacity:0;
+}
+.s07.is-opening .s07-flapwrap{
+  transform:rotateX(172deg);
+  opacity:0;
+}
+.s07.is-rising .s07-paper{transform:translateY(-64%) scale(1.05)}
+.s07.is-reading .s07-stage{
+  opacity:0;
+  transform:translateY(-50px);
+  pointer-events:none;
+  visibility:hidden;
+}
+.s07.is-gone .s07-stage{display:none}
+
+/* ------------------------------ Pied de scène ----------------------------- */
+.s07-foot{margin-top:4.5vh}
+.s07-sub{
+  margin:0;
+  font-style:italic;
+  color:#d9b6c4;
+}
+.s07-btn{margin-top:1.4rem}
+
+/* ------------------------------ Lecture ---------------------------------- */
+.s07-read{
+  position:relative;
+  z-index:1;
+  max-width:740px;
+  margin:0 auto;
+  padding:8vh 24px 14vh;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(44px);
+  transition:opacity 1.15s var(--ease-cine), transform 1.15s var(--ease-cine), visibility 0s linear 1.2s;
+}
+.s07.is-reading .s07-read{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  transition:opacity 1.15s var(--ease-cine) .9s, transform 1.15s var(--ease-cine) .9s, visibility 0s;
+}
+.s07-sheet{
+  position:relative;
+  padding:clamp(2.2rem,6vw,4rem) clamp(1.6rem,6vw,3.6rem);
+  background:linear-gradient(#fffdf6,#fbf2df);
+  color:#4a3530;
+  border-radius:8px;
+  box-shadow:0 44px 90px rgba(0,0,0,.55);
+}
+.s07-sheet::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:8px;
+  background:repeating-linear-gradient(180deg, transparent 0 2.15em, rgba(140,100,60,.05) 2.15em calc(2.15em + 1px));
+  pointer-events:none;
+}
+.s07-to{
+  margin:0 0 1.6rem;
+  font-family:var(--font-hand);
+  font-size:clamp(1.9rem,5vw,2.5rem);
+  color:#8a3b52;
+}
+.s07-body p{
+  font-family:var(--font-display);
+  font-size:1.05rem;
+  line-height:1.95;
+  margin:0 0 1.4rem;
+}
+/* délais de lecture confortable, paragraphe par paragraphe */
+.s07-body p:nth-child(1){--rd:.0s}
+.s07-body p:nth-child(2){--rd:.25s}
+.s07-body p:nth-child(3){--rd:.5s}
+.s07-body p:nth-child(4){--rd:.75s}
+.s07-body p:nth-child(5){--rd:1s}
+.s07-body p:nth-child(6){--rd:1.25s}
+.s07-body p:nth-child(7){--rd:1.5s}
+.s07-body p:nth-child(8){--rd:1.75s}
+.s07-rule{
+  height:1px;
+  margin:2.4rem 0 1.4rem;
+  background:linear-gradient(90deg, transparent, rgba(140,90,60,.45), transparent);
+}
+.s07-from{text-align:right;margin:0}
+.s07-from span{
+  display:block;
+  font-family:var(--font-hand);
+  font-size:1.55rem;
+  color:#a3546c;
+}
+.s07-from b{
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  letter-spacing:.1em;
+  color:#5d3a2e;
+}
+.s07-fin{
+  margin:4.5vh 0 0;
+  text-align:center;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:1.35rem;
+  color:#f5c9d8;
+  text-shadow:0 0 30px rgba(255,143,184,.35);
+}
+
+/* -------------------- Bouton du grand final (créé par finale.js) -------- */
+.fn-cta{text-align:center;margin-top:7vh}
+.fn-cta-btn{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(1.15rem,3.4vw,1.75rem);
+  padding:1.25rem 3.2rem;
+  border:none;
+  border-radius:999px;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(120deg,#a30f3c,#e0507a 50%,#a30f3c);
+  background-size:220% 100%;
+  box-shadow:0 16px 46px rgba(224,80,122,.45);
+  animation:ctaPulse 2.8s ease-in-out infinite;
+  transition:transform .45s var(--ease-cine), background-position .8s var(--ease-cine);
+}
+.fn-cta-btn:hover{
+  transform:translateY(-4px) scale(1.04);
+  background-position:100% 0;
+}
+.fn-cta-btn:disabled{opacity:.6;cursor:wait}
+@keyframes ctaPulse{
+  0%,100%{box-shadow:0 16px 46px rgba(224,80,122,.45)}
+  50%{box-shadow:0 18px 70px rgba(224,80,122,.75)}
+}

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   SAMSOMA — animations.css : FONDATION DU DESIGN SYSTEM CINÉMATIQUE
+   Tokens, reset, système de reveal, boutons de chapitre, reduced-motion.
+   ========================================================================== */
+
+:root{
+  /* --- Typographie --- */
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-hand:"Caveat","Segoe Script",cursive;
+
+  /* --- Palette partagée --- */
+  --gold:#e8c98a;
+  --gold-2:#f2d9a0;
+  --ink:#171320;
+  --cream:#f7f0e3;
+
+  /* --- Cinématique --- */
+  --ease-cine:cubic-bezier(.22,1,.36,1);
+  --ease-swift:cubic-bezier(.7,0,.2,1);
+  --ease-soft:cubic-bezier(.45,0,.15,1);
+}
+
+/* ------------------------------- Reset ---------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body);
+  background:#07070f;
+  color:#f5f1ea;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+::selection{background:rgba(232,201,138,.35);color:#fff}
+
+/* ------------------------- Sections plein écran --------------------------
+   Les sections sont des conteneurs de défilement internes (le JS lit
+   sec.scrollTop / sec.clientHeight pour les transitions pilotées au scroll). */
+.s01,.s02,.s03,.s05,.s06,.s07{
+  position:relative;
+  height:100vh;
+  height:100dvh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Scrollbars discrètes */
+.s01::-webkit-scrollbar,.s02::-webkit-scrollbar,.s03::-webkit-scrollbar,
+.s05::-webkit-scrollbar,.s06::-webkit-scrollbar,.s07::-webkit-scrollbar{width:8px}
+.s01::-webkit-scrollbar-thumb{background:rgba(120,90,60,.35);border-radius:8px}
+.s02::-webkit-scrollbar-thumb,.s05::-webkit-scrollbar-thumb{background:rgba(140,140,200,.3);border-radius:8px}
+.s03::-webkit-scrollbar-thumb{background:rgba(120,220,230,.3);border-radius:8px}
+.s06::-webkit-scrollbar-thumb{background:rgba(143,184,240,.3);border-radius:8px}
+.s07::-webkit-scrollbar-thumb{background:rgba(230,170,195,.3);border-radius:8px}
+
+/* ------------------------- Système de reveal -----------------------------
+   Chaque JS de section ajoute .is-in via IntersectionObserver. */
+.reveal,.s02-reveal,.s03-reveal,.s05-reveal,.s06-reveal,.s07-reveal{
+  opacity:0;
+  transform:translateY(46px);
+  transition:
+    opacity 1s var(--ease-cine),
+    transform 1s var(--ease-cine),
+    filter 1s var(--ease-cine);
+  transition-delay:var(--rd,0ms);
+  will-change:opacity,transform;
+}
+.reveal.is-in,.s02-reveal.is-in,.s03-reveal.is-in,.s05-reveal.is-in,.s06-reveal.is-in,.s07-reveal.is-in{
+  opacity:1;
+  transform:none;
+}
+
+/* --------------------- Boutons de chapitre (partagés) --------------------- */
+.s01-btn,.s02-btn,.s03-btn,.s06-entry,.s07-btn{
+  font:600 .82rem var(--font-body);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  padding:1.05rem 2.8rem;
+  border-radius:999px;
+  border:1px solid rgba(232,201,138,.55);
+  color:var(--gold);
+  background:rgba(255,255,255,.05);
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:background .45s var(--ease-cine),color .45s var(--ease-cine),
+             transform .45s var(--ease-cine),box-shadow .45s var(--ease-cine);
+}
+.s01-btn:hover,.s02-btn:hover,.s03-btn:hover,.s06-entry:hover,.s07-btn:hover{
+  background:var(--gold);
+  color:#2c1e10;
+  transform:translateY(-3px);
+  box-shadow:0 16px 40px rgba(232,201,138,.3);
+}
+.s01-btn:focus-visible,.s02-btn:focus-visible,.s03-btn:focus-visible,
+.s06-entry:focus-visible,.s07-btn:focus-visible{
+  outline:2px solid var(--gold-2);
+  outline-offset:3px;
+}
+
+/* --------------------- Parallaxe légère (cinema.js) ---------------------- */
+.s01-bg{transform:translateY(calc(var(--cx-py,0) * -0.06px))}
+.s02-bg{transform:translateY(calc(var(--cx-py,0) * -0.05px))}
+.s06-bg{transform:translateY(calc(var(--cx-py,0) * -0.04px))}
+
+/* --------------------------- Reduced motion ------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal,.s02-reveal,.s03-reveal,.s05-reveal,.s06-reveal,.s07-reveal{
+    opacity:1;transform:none;
+  }
+}
